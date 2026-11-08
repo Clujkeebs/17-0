@@ -16,7 +16,8 @@ const data: NbaGameData = { seasons, rated };
 const nbaGames = typed as unknown as MiniGame<unknown, unknown, NbaGameData>[];
 
 describe('NBA mini games', () => {
-  for (const g of nbaGames.filter((x) => !x.slug.startsWith('nba-2k'))) {
+  // Build a Player shows every stat on purpose (you build from them); it has its own test in college-build.test.ts.
+  for (const g of nbaGames.filter((x) => !x.slug.startsWith('nba-2k') && x.slug !== 'nba-build-a-player')) {
     it(`${g.slug}: deterministic, answer hidden from the client, all-correct scores perfect`, () => {
       const a = g.generate('seed-1', data), b = g.generate('seed-1', data);
       expect(a).toEqual(b);
@@ -57,5 +58,15 @@ describe('NBA mini games', () => {
     const g = nbaGames.find((x) => x.slug === 'nba-whose-team')!;
     const p = g.generate('x', data) as unknown as { rounds: { options: { id: string }[] }[] };
     for (const r of p.rounds) expect(new Set(r.options.map((o) => o.id)).size).toBe(4);
+  });
+  it('Build a Player: NBA shows the stats it is built from, hides the benchmark, and the best build is perfect', async () => {
+    const { bestBuild } = await import('@/lib/minigames/college/build');
+    const g = nbaGames.find((x) => x.slug === 'nba-build-a-player')!;
+    const p = g.generate('seed-1', data) as { rounds: Parameters<typeof bestBuild>[0]; bench: Parameters<typeof bestBuild>[1] };
+    expect(g.generate('seed-1', data)).toEqual(p);
+    const view = JSON.stringify(g.publicView(p));
+    expect(view).toContain('"ppg"');
+    expect(view).not.toContain('bench');
+    expect(g.score(p as never, bestBuild(p.rounds, p.bench).picks as never).perfect).toBe(true);
   });
 });
