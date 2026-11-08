@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PgDialect } from 'drizzle-orm/pg-core';
-import { CASUAL_PERFECTS_PER_DAY, SEASON_GAMES, allTimePointsExpr, countedPerfect, hasUndefeated, perfectAnyResult, perfectResult, perfectSeasonRows } from '@/lib/server/leaderboard-sql';
+import { CASUAL_PERFECTS_PER_DAY, SEASON_GAMES, allTimePointsExpr, countedPerfect, hasUndefeated, perfectAnyResult, perfectBuildResult, perfectResult, perfectSeasonRows } from '@/lib/server/leaderboard-sql';
 
 describe('all-time points SQL', () => {
   it('coalesces missing wins/rating so mini-game rows count as 0 points, never NULL', () => {
@@ -36,7 +36,7 @@ describe('undefeated board SQL', () => {
   it('leaves flagged results and guests out, and numbers each player\'s results per game, kind and Eastern day', () => {
     const { sql: text } = render(perfectSeasonRows());
     expect(text).toContain('user_id is not null and not flagged');
-    expect(text).toMatch(/partition by user_id, case when game_type in \(\$1, \$2, \$3, \$4\) then game_type else 'mini' end, is_daily/);
+    expect(text).toMatch(/partition by user_id, case when game_type in \(\$1, \$2, \$3, \$4, \$5\) then game_type else 'mini' end, is_daily/);
     expect(text).toContain(`at time zone 'America/New_York'`);
   });
 
@@ -55,5 +55,15 @@ describe('undefeated board SQL', () => {
     // The Undefeated boards and the profile stay on undefeated seasons only.
     expect(render(perfectSeasonRows()).sql).not.toContain(`'perfect'`);
     expect(render(perfectSeasonRows(undefined, perfectAnyResult)).sql).toContain(`result_data->>'perfect' = 'true'`);
+  });
+
+  it('counts a Build a Player that matched its board\'s best build, checking types before any cast', () => {
+    const { sql: text } = render(perfectBuildResult);
+    expect(text).toMatch(/^\(case when game_type = 'build-a-player' and jsonb_typeof\(result_data->'rating'\) = 'number' and jsonb_typeof\(result_data->'best'\) = 'number' then/);
+    expect(text).toContain(`(result_data->>'rating')::numeric >= (result_data->>'best')::numeric`);
+    expect(text).toContain('else false end');
+    expect(render(perfectAnyResult).sql).toContain(text);
+    // The Undefeated boards and the profile stay on undefeated seasons.
+    expect(render(perfectSeasonRows()).sql).not.toContain('build-a-player\' and');
   });
 });

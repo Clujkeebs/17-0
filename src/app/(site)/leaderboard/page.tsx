@@ -115,7 +115,7 @@ export default async function Leaderboard({ searchParams }: { searchParams: SP }
         )
       ) : (
         <>
-          <p className="muted">{`Points across every game: one per 17-0 win, rating divided by ten in Build a Player. Ties go to whoever got there first. Perfect counts undefeated seasons and flawless mini games. Casual ones count up to ${CASUAL_PERFECTS_PER_DAY} a day per draft game and ${CASUAL_PERFECTS_PER_DAY} a day across the mini games.`}</p>
+          <p className="muted">{`Points across every game: one per 17-0 win, rating divided by ten in Build a Player. Ties go to whoever got there first. Perfect counts undefeated seasons, Build a Player builds that match the best on the board, and flawless mini games. Casual ones count up to ${CASUAL_PERFECTS_PER_DAY} a day per draft game and ${CASUAL_PERFECTS_PER_DAY} a day across the mini games.`}</p>
           {all.rows.length ? (
             <div className="table-wrap" tabIndex={0} role="region" aria-label="Scrollable table"><table className="lb-table">
               <thead><tr><th scope="col" className="num">#</th><th scope="col">Player</th><th scope="col" className="num">Points</th><th scope="col" className="num">Games</th><th scope="col" className="num"><abbr title="Perfect games, any game">Perfect</abbr></th></tr></thead>

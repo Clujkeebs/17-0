@@ -8,6 +8,11 @@ export const SITE_STARTED = '2026-09-28';
 
 export const UPDATES: Update[] = [
   {
+    date: '2026-11-08',
+    title: 'Best possible builds count as perfect',
+    body: 'A Build a Player result that matches the best build its board allowed now counts in the Perfect column on the Overall leaderboard, next to undefeated seasons and flawless mini games. Results from before today count too.',
+  },
+  {
     date: '2026-11-06',
     title: 'Build a Player: NBA',
     body: 'A new basketball game. Five NBA teams, each in one real season since 1984-85, with six of their rotation players. Take one player from each team and give his season a skill: Scoring, Rebounding, Playmaking, Steals or Blocks, each used once. Your player gets those numbers, scored against a star\'s level, and the reveal shows the best build the board allowed. Play it Today for the leaderboard or in Casual as often as you like.',

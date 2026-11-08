@@ -54,6 +54,12 @@ test.beforeAll(async () => {
   await mini(names.c, 'higher-lower', true, { daily: true, minute: 30 });
   await mini(names.c, 'rank-em', false, { minute: 40 });
   await mini(names.c, 'build-a-player', true, { minute: 50 });
+  // Ann's Build a Player: one that matched its board's best build (counts on Overall) and one that fell short.
+  for (const [rating, best, minute] of [[88.4, 88.4, 20], [80.2, 88.4, 25]]) {
+    const [u] = await sql`select id from user_accounts where username = ${names.a}`;
+    await sql`insert into game_results (user_id, username, game_type, is_daily, daily_date, result_data, score, flagged, created_at)
+      values (${u.id}, ${names.a}, 'build-a-player', false, null, ${sql.json({ rating, best, position: 'QB' })}, ${Math.round(rating * 10)}, false, ${noon(0)} + make_interval(mins => ${minute}))`;
+  }
   const redis = new Redis(process.env.REDIS_URL ?? 'redis://localhost:6379');
   for (const k of [...await redis.keys('cache:lb:perfect:*'), ...await redis.keys('cache:lb:all:*')]) await redis.del(k);
   redis.disconnect();
@@ -121,7 +127,7 @@ test('the Overall board counts each player\'s perfect games, draft seasons and m
     for (const r of body.rows) if (r.username.startsWith(P)) found.set(r.username.replace(P + '_', ''), r.perfect);
     if (body.rows.length < 50) break;
   }
-  // Ann three in 17-0 and one in 82-0; Bo five Casual (the cap) and one Today; Cy four seasons plus five Casual minis and
+  // Ann three in 17-0, one in 82-0 and a best-possible Build a Player; Bo five Casual (the cap) and one Today; Cy four seasons plus five Casual minis and
   // one Today mini. Dee's are flagged, Eve is hidden.
-  expect(Object.fromEntries(found)).toEqual({ ann: 4, bo: 6, cy: 10 });
+  expect(Object.fromEntries(found)).toEqual({ ann: 5, bo: 6, cy: 10 });
 });
