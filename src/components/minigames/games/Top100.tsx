@@ -5,8 +5,8 @@ import { MiniGameShell, type RenderArgs } from '../MiniGameShell';
 import './puzzles.css';
 
 type Meta = { slug: string; name: string; tagline: string; howTo: string[] };
-interface P { slots: { rank: number; hint: string }[] }
-interface D { list: { rank: number; name: string; hint: string; found: boolean }[]; n: number }
+interface P { slots: { rank: number; hint: string }[]; /** NBA lists: the day's category. */ category?: string }
+interface D { list: { rank: number; name: string; hint: string; found: boolean }[]; n: number; category?: string }
 
 /** Now and All-time are separate lists; this switches between the two for the same league. */
 function Switch({ listKey }: { listKey: string }) {
@@ -27,7 +27,7 @@ export function Top100({ signedIn, meta, listKey }: { signedIn: boolean; meta: M
         render={(a) => <Play {...a} slug={meta.slug} />}
         renderResult={(r) => {
           const d = r.detail as D;
-          return <ol className="t100-grid">{d.list.map((e) => <li key={e.rank} className={e.found ? 'found' : 'missed'}><span className="t100-r num">{e.rank}</span><span className="t100-n">{e.name}</span><span className="t100-h">{e.hint}</span></li>)}</ol>;
+          return <>{d.category && <p className="m-kicker">{d.category}</p>}<ol className="t100-grid">{d.list.map((e) => <li key={e.rank} className={e.found ? 'found' : 'missed'}><span className="t100-r num">{e.rank}</span><span className="t100-n">{e.name}</span><span className="t100-h">{e.hint}</span></li>)}</ol></>;
         }} />
     </>
   );
@@ -65,6 +65,7 @@ function Play({ puzzle, submit, busy, seed, slug }: RenderArgs<P> & { slug: stri
 
   return (
     <div className="t100">
+      {puzzle.category && <p className="m-kicker">Category: {puzzle.category}</p>}
       <form onSubmit={guess} className="t100-bar">
         <label htmlFor="t100-q" className="sr-only">Type a player&apos;s name</label>
         <input id="t100-q" ref={input} type="search" autoComplete="off" autoFocus placeholder="Type a name" value={q} onChange={(e) => setQ(e.target.value)} disabled={busy} />

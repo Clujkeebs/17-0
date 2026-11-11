@@ -8,6 +8,11 @@ export const SITE_STARTED = '2026-09-28';
 
 export const UPDATES: Update[] = [
   {
+    date: '2026-11-11',
+    title: 'NBA Top 100 changes category every day',
+    body: 'Both NBA Top 100 lists now rotate through six categories, one a day: the overall rating (our season grade for All-time, the 2K overall for Now), then points, rebounds, assists, steals and blocks per game. All-time is each player\'s best season in that stat since 1984-85; Now is each player\'s latest season with at least 20 games. The hint on each slot shows the number. Casual picks a category at random.',
+  },
+  {
     date: '2026-11-08',
     title: 'Best possible builds count as perfect',
     body: 'A Build a Player result that matches the best build its board allowed now counts in the Perfect column on the Overall leaderboard, next to undefeated seasons and flawless mini games. Results from before today count too.',

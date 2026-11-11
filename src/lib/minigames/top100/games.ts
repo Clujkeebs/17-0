@@ -1,5 +1,5 @@
 import type { MiniGame } from '../types';
-import type { TopData, TopEntry, TopKey } from './data';
+import { NBA_CATS, type NbaCat, type TopData, type TopEntry, type TopKey } from './data';
 import { clock } from '../puzzles/games';
 
 /**
@@ -21,13 +21,25 @@ export function matchName(list: TopEntry[], typed: string): number | 'ambiguous'
   return byLast.length > 1 ? 'ambiguous' : null;
 }
 
-interface Puzzle { list: TopEntry[] }
+interface Puzzle { list: TopEntry[]; /** NBA lists only: today's category. */ category?: { key: NbaCat; label: string } }
 interface Answer { guesses: string[] }
+/**
+ * Which NBA category a puzzle uses. Today's puzzle (seed `mini:{slug}:{date}`) walks the six in order, one a day, the
+ * same for everyone; a Casual puzzle picks one from its seed.
+ */
+export function nbaCategoryFor(seed: string): NbaCat {
+  const day = seed.match(/:(\d{4})-(\d{2})-(\d{2})$/);
+  let i: number;
+  if (day) i = Math.floor(Date.UTC(+day[1], +day[2] - 1, +day[3]) / 86_400_000);
+  else { i = 0; for (const ch of seed) i = (i * 31 + ch.charCodeAt(0)) >>> 0; }
+  return NBA_CATS[i % NBA_CATS.length].key;
+}
+
 const LABEL: Record<TopKey, { name: string; tagline: string }> = {
   'nfl-now': { name: 'Top 100: NFL Now', tagline: 'The 100 highest-rated NFL players right now, by Madden overall. How many can you name?' },
   'nfl-all': { name: 'Top 100: NFL All-time', tagline: 'The 100 best retired NFL players by best graded season. How many can you name?' },
-  'nba-now': { name: 'Top 100: NBA Now', tagline: 'The 100 highest-rated NBA players right now, by NBA 2K overall. How many can you name?' },
-  'nba-all': { name: 'Top 100: NBA All-time', tagline: 'The 100 best single seasons since 1984-85, one per player. How many can you name?' },
+  'nba-now': { name: 'Top 100: NBA Now', tagline: 'Today\'s NBA players, a new category every day: 2K overall, points, rebounds, assists, steals or blocks. How many of the top 100 can you name?' },
+  'nba-all': { name: 'Top 100: NBA All-time', tagline: 'The 100 best single seasons since 1984-85, one per player, in a new category every day: overall, points, rebounds, assists, steals or blocks. How many can you name?' },
   'mlb-now': { name: 'Top 100: MLB Now', tagline: 'The 100 best MLB seasons this year, by our stat grade. How many can you name?' },
   'mlb-all': { name: 'Top 100: MLB All-time', tagline: 'The 100 best single MLB seasons since 1970, one per player. How many can you name?' },
 };
@@ -40,12 +52,19 @@ function topGame(key: TopKey, sport: 'top100'): MiniGame<Puzzle, Answer, TopData
       'A full name always counts. A last name alone counts when only one player on the list has it.',
       'No time limit. Stop when you are stuck. Ranked by players found, then time.',
     ],
-    generate(_seed, data) {
+    generate(seed, data) {
+      const lists = key === 'nba-now' ? data.nbaCats?.now : key === 'nba-all' ? data.nbaCats?.all : undefined;
+      if (lists) {
+        const cat = nbaCategoryFor(seed);
+        const list = lists[cat];
+        // A category short of 100 players (steals early in a season) falls back to the list's own rating.
+        if (list && list.length >= 100) return { list, category: { key: cat, label: NBA_CATS.find((c) => c.key === cat)!.label } };
+      }
       const list = data[key];
       if (list.length < 100) throw new Error('This list is still loading. Try another one.');
-      return { list };
+      return key.startsWith('nba-') ? { list, category: { key: 'rating', label: NBA_CATS[0].label } } : { list };
     },
-    publicView: (p) => ({ slots: p.list.map((e) => ({ rank: e.rank, hint: e.hint })) }),
+    publicView: (p) => ({ slots: p.list.map((e) => ({ rank: e.rank, hint: e.hint })), ...(p.category ? { category: p.category.label } : {}) }),
     check(p, guess) {
       const m = matchName(p.list, String((guess as { name?: unknown })?.name ?? ''));
       if (m === 'ambiguous') return { hit: false, message: 'More than one player on the list has that last name. Use the full name.' };
@@ -63,7 +82,7 @@ function topGame(key: TopKey, sport: 'top100'): MiniGame<Puzzle, Answer, TopData
         score: n * 100_000 + Math.max(0, 99_999 - Math.round((ctx?.elapsedMs ?? 0) / 1000)),
         perfect: n === 100,
         summary: `${n}/100 · ${clock(ctx?.elapsedMs)}`,
-        detail: { list: p.list.map((e) => ({ rank: e.rank, name: e.name, hint: e.hint, found: found.has(e.rank) })), n },
+        detail: { list: p.list.map((e) => ({ rank: e.rank, name: e.name, hint: e.hint, found: found.has(e.rank) })), n, ...(p.category ? { category: p.category.label } : {}) },
       };
     },
   };
