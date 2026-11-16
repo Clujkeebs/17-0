@@ -44,13 +44,34 @@ export interface CoachInputs {
   playoffAppearances3yr: number;
   superBowlWins: number;
   yearsWithTeam: number;
+  /** This season's record, from ESPN. Left out for coaches with no team (legends). */
+  season?: { wins: number; losses: number; ties: number };
+}
+
+/** How much this season moves a coach: (win pct - .500) times this, at full weight once SEASON_FULL_GAMES are played. */
+export const SEASON_WEIGHT = 150;
+export const SEASON_FULL_GAMES = 8;
+
+/**
+ * This season's part of a coach's raw score: a 2-7 start costs about 33 points, a 7-2 start adds about 33, so the
+ * current record outweighs a past Super Bowl (6) or three playoff trips (9). It counts in proportion to games played
+ * until SEASON_FULL_GAMES, so one bad week in September moves little. Ties count half.
+ */
+export function seasonTerm(season?: CoachInputs['season']): number {
+  if (!season) return 0;
+  const games = season.wins + season.losses + season.ties;
+  if (!games) return 0;
+  const pct = (season.wins + season.ties / 2) / games;
+  return (pct - 0.5) * SEASON_WEIGHT * Math.min(1, games / SEASON_FULL_GAMES);
+}
+
+/** The unclamped composite the coach ranking uses (the season term can push it past 0..99). */
+export function coachRaw(c: CoachInputs): number {
+  return c.teamRosterAvgOvr * 0.35 + c.recent3yrWinPct * 35 + c.playoffAppearances3yr * 3 + c.superBowlWins * 6 + c.yearsWithTeam * 0.5 + seasonTerm(c.season);
 }
 
 export function coachImpact(c: CoachInputs): number {
-  return Math.round(clamp(
-    c.teamRosterAvgOvr * 0.35 + c.recent3yrWinPct * 35 + c.playoffAppearances3yr * 3 + c.superBowlWins * 6 + c.yearsWithTeam * 0.5,
-    0, 99,
-  ));
+  return Math.round(clamp(coachRaw(c), 0, 99));
 }
 
 export function letterGrade(score: number): string {

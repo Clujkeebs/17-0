@@ -290,6 +290,7 @@ export const CORE_POSTS: BlogPost[] = [
         h2: 'The formula',
         paragraphs: [
           'Impact = roster average overall x 0.35 + win percentage over the last three seasons x 35 + playoff appearances in the last three seasons x 3 + Super Bowl wins x 6 + years with the team x 0.5. The result is rounded and capped between 0 and 99.',
+          'This season counts too. The current record adds (win percentage minus .500) x 150, at full weight once a team has played eight games and in proportion before that. A 2-7 start takes about 33 points off; a 7-2 start adds about 33. That is more than a title and three playoff trips put together, so a coach whose team is losing now drops down the ranking even with a strong past. Records come from ESPN and update every day. Coaches with no current team (the legends in All-time mode) are ranked without it.',
           'A worked example: a coach whose roster averages 75 overall contributes 26.25 points from the roster. A .650 win percentage over three seasons adds 22.75. Two playoff trips add 6. One title adds 6. Eight years with the team add 4. The total is 65.',
         ],
       },
@@ -297,7 +298,7 @@ export const CORE_POSTS: BlogPost[] = [
         h2: 'What each term is doing',
         paragraphs: [
           'The roster term is the biggest single input, and that is on purpose. A coach who has built or kept a deep roster deserves some of the credit, and roster average is a stable number that does not swing with one bad season. It also keeps the score grounded: a coach cannot post an elite number with a thin team just by winning close games for a year.',
-          'Recent winning is the second pillar. Three seasons is long enough to smooth out injuries and schedule luck, short enough that a coach does not coast on a decade-old run. Playoff trips reward sustained competence. Super Bowl wins are worth 6 points each, a real bump but not enough to carry a coach whose recent teams have slipped. Tenure is a small nudge for stability.',
+          'Recent winning is the second pillar, and this season is the biggest swing of all. Three seasons is long enough to smooth out injuries and schedule luck, short enough that a coach does not coast on a decade-old run. Playoff trips reward sustained competence. Super Bowl wins are worth 6 points each, a real bump but not enough to carry a coach whose recent teams have slipped. Tenure is a small nudge for stability.',
         ],
       },
       {

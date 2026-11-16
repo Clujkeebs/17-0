@@ -8,6 +8,11 @@ export const SITE_STARTED = '2026-09-28';
 
 export const UPDATES: Update[] = [
   {
+    date: '2026-11-16',
+    title: 'Coach grades follow this season',
+    body: 'A head coach\'s grade now moves with his team\'s record this season, read from ESPN every day. A 2-7 start costs more than a Super Bowl and three playoff trips are worth, so Nick Sirianni went from 96 to 85 while 7-2 and 8-1 coaches moved up. Grades still run from 80 to 97, and the legends in All-time mode are unchanged.',
+  },
+  {
     date: '2026-11-11',
     title: 'NBA Top 100 changes category every day',
     body: 'Both NBA Top 100 lists now rotate through six categories, one a day: the overall rating (our season grade for All-time, the 2K overall for Now), then points, rebounds, assists, steals and blocks per game. All-time is each player\'s best season in that stat since 1984-85; Now is each player\'s latest season with at least 20 games. The hint on each slot shows the number. Casual picks a category at random.',
