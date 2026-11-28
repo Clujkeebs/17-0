@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { SITE } from '@/lib/site';
 import { ContactLink, contactVerb } from '@/components/ContactLink';
 import { LegalPage } from '../_components/LegalPage';
+import { GA4_ID, GROW_SITE_ID } from '@/lib/ads';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -15,6 +16,8 @@ const PROCESSORS: { name: string; purpose: string; data: string }[] = [
   { name: 'Resend', purpose: 'Transactional email and the newsletter', data: 'Email address, message content, delivery events' },
   { name: 'Google (OAuth)', purpose: 'Optional "Sign in with Google"', data: 'Email, name, and profile image from your Google account, only if you use it' },
   { name: 'Google AdSense', purpose: 'Displaying ads', data: 'Cookies and device identifiers set by Google; see Cookie Policy' },
+  ...(GA4_ID ? [{ name: 'Google Analytics', purpose: 'Counting visits and pages viewed, which our ad network asks for', data: 'Cookies, pages viewed, device and browser type, approximate location; Google does not store IP addresses in Analytics' }] : []),
+  ...(GROW_SITE_ID ? [{ name: 'Grow by Mediavine', purpose: 'Required by our ad network; offers an optional bookmark and follow tool', data: 'Cookies and pages viewed; any email you choose to give Grow' }] : []),
   { name: 'Sentry', purpose: 'Error monitoring', data: 'Error reports with PII scrubbed before sending: no emails, IPs, or cookies' },
   { name: 'Cloudflare', purpose: 'DNS, CDN, DDoS protection, and R2 storage for player images and share cards', data: 'Request metadata including IP address, processed transiently; share card images' },
 ];
@@ -27,7 +30,9 @@ export default function PrivacyPage() {
         <ul>
           <li>We collect the minimum to run the game: your email, a display name, a username, a hashed password, and your game results.</li>
           <li>IP addresses are hashed before we store them, and only used to stop abuse and enforce rate limits.</li>
-          <li>No analytics trackers. The only third-party cookies come from Google AdSense, which we disclose in full.</li>
+          {GA4_ID || GROW_SITE_ID
+            ? <li>Third-party cookies come from Google AdSense{GA4_ID ? ', Google Analytics' : ''}{GROW_SITE_ID ? ', and Grow by Mediavine' : ''}, all listed in full on the Cookie Policy.</li>
+            : <li>No analytics trackers. The only third-party cookies come from Google AdSense, which we disclose in full.</li>}
           <li><strong>We never sell your data. Ever.</strong></li>
           <li>Delete your account from Settings. Export everything as JSON anytime.</li>
         </ul>
@@ -60,7 +65,7 @@ export default function PrivacyPage() {
       <h2>3. What we do not collect</h2>
       <ul>
         <li>We do not store raw IP addresses for marketing, profiling, or anything else.</li>
-        <li>We do not run third-party analytics, session replay, heatmaps, social pixels, or fingerprinting.</li>
+        <li>We do not run {GA4_ID ? '' : 'third-party analytics, '}session replay, heatmaps, social pixels, or fingerprinting.{GA4_ID ? ' We do run Google Analytics to count visits, because our ad network asks for it.' : ''}</li>
         <li>The one exception is Google AdSense, which sets its own cookies to serve and measure ads. It is disclosed in our <Link href="/legal/cookies">Cookie Policy</Link>, with opt-out links.</li>
         <li>We do not collect precise location, contacts, payment information, or government IDs.</li>
       </ul>

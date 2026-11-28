@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { ADSENSE_CLIENT } from '@/lib/ads';
+import { ADSENSE_CLIENT, GA4_ID, GROW_SITE_ID, ga4InitScript, growInitScript } from '@/lib/ads';
 import { nameFontVariables } from '@/lib/name-fonts';
 import localFont from 'next/font/local';
 import './globals.css';
@@ -41,6 +41,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: STALE_ASSET_SCRIPT }} />
         <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`} crossOrigin="anonymous" />
+        {GA4_ID && <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} />}
+        {GA4_ID && <script dangerouslySetInnerHTML={{ __html: ga4InitScript(GA4_ID) }} />}
+        {GROW_SITE_ID && <script data-grow-initializer="" dangerouslySetInnerHTML={{ __html: growInitScript(GROW_SITE_ID) }} />}
       </head>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>

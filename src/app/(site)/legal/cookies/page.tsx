@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { SITE } from '@/lib/site';
 import { ContactLink, contactVerb } from '@/components/ContactLink';
 import { LegalPage } from '../_components/LegalPage';
+import { GA4_ID, GROW_SITE_ID } from '@/lib/ads';
 
 export const metadata: Metadata = {
   title: 'Cookie Policy',
@@ -19,6 +20,10 @@ const COOKIES: Row[] = [
   { name: '__gads', setBy: 'Google AdSense', kind: 'Advertising', purpose: 'Serves ads, limits how often you see the same ad, and measures ad performance.', duration: '13 months' },
   { name: '__gpi', setBy: 'Google AdSense', kind: 'Advertising', purpose: 'Stores a publisher-scoped identifier used for ad delivery and frequency capping.', duration: '13 months' },
   { name: 'IDE', setBy: 'Google (doubleclick.net)', kind: 'Advertising', purpose: 'Used by Google to show and measure ads, including personalized ads where permitted.', duration: '13 months (EU/UK); up to 390 days elsewhere' },
+  ...(GA4_ID ? [
+    { name: '_ga', setBy: 'Google Analytics', kind: 'Analytics', purpose: 'Tells visits apart so we can count visitors and pages viewed.', duration: '2 years' },
+    { name: `_ga_${GA4_ID.slice(2)}`, setBy: 'Google Analytics', kind: 'Analytics', purpose: 'Keeps the count of the current visit.', duration: '2 years' },
+  ] : []),
 ];
 
 const STORAGE: Row[] = [
@@ -66,7 +71,10 @@ export default function CookiesPage() {
           <li>We set three cookies, all needed to sign in securely. None track you.</li>
           <li>Google AdSense sets ad cookies. You can opt out of personalized ads with the links below.</li>
           <li>We store three small preferences in your browser (not cookies): the cookie notice, the 17-0 rules, and sound.</li>
-          <li>No analytics cookies, no social pixels, no session replay.</li>
+          {GA4_ID
+            ? <li>Google Analytics sets two cookies to count visits, because our ad network asks for it. No social pixels, no session replay.</li>
+            : <li>No analytics cookies, no social pixels, no session replay.</li>}
+          {GROW_SITE_ID && <li>Grow by Mediavine, which our ad network requires, sets its own cookies.</li>}
         </ul>
       }
     >
@@ -82,6 +90,13 @@ export default function CookiesPage() {
         Google may set additional cookies with similar purposes (for example __eoi or NID) depending on your region and settings. Google&apos;s current list
         is at policies.google.com/technologies/cookies. Ad cookies are only set on pages where an ad slot loads.
       </p>
+
+      {GROW_SITE_ID && (
+        <p className="muted" style={{ fontSize: '.88rem', overflowWrap: 'anywhere' }}>
+          Grow by Mediavine sets its own cookies and browser storage to run its bookmark and follow tool and to measure visits for our ad network.
+          Its list is at grow.me/privacy.
+        </p>
+      )}
 
       <h2>Browser storage (not cookies)</h2>
       <Table rows={STORAGE} caption="Browser storage keys used on this site" />
