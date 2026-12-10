@@ -31,12 +31,19 @@ const config: NextConfig = {
     ],
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // The service worker must never be cached, or a fixed copy could outlive a deploy.
+      { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' }] },
+    ];
   },
   // /sitemap.xml is the address search consoles expect. The numbered sitemaps are served from /sitemap/[id].xml and
   // Next leaves /sitemap.xml itself empty (a route there conflicts with them), so the index lives at /sitemap-index.xml.
   async rewrites() {
-    return { beforeFiles: [{ source: '/sitemap.xml', destination: '/sitemap-index.xml' }], afterFiles: [], fallback: [] };
+    return { beforeFiles: [
+      { source: '/sitemap.xml', destination: '/sitemap-index.xml' },
+      { source: '/.well-known/assetlinks.json', destination: '/api/assetlinks' },
+    ], afterFiles: [], fallback: [] };
   },
 };
 

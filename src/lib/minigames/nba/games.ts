@@ -103,7 +103,7 @@ export function hoopsGames(L: HoopsLeague) {
 
   const blindResume = pickGame({
     slug: `${L.prefix}-blind-resume`, name: L.names.br,
-    tagline: 'A real season stat line. Four players from that year. Whose season was it?',
+    tagline: `A real ${L.league} season stat line. Four players from that year. Whose season was it?`,
     howTo: ['Each round shows one season\'s per-game line: points, rebounds, assists.', 'Pick the player who put it up. All four played that season.', 'Six rounds.'],
   }, (rng, data) => {
     const c = L.cuts(data);
@@ -116,7 +116,7 @@ export function hoopsGames(L: HoopsLeague) {
 
   const whoLed = pickGame({
     slug: `${L.prefix}-who-led`, name: L.names.led,
-    tagline: 'One team, one season, one stat. Which teammate led the way?',
+    tagline: `One ${L.league} team, one season, one stat. Which teammate led the way?`,
     howTo: ['Each round names a team-season and a per-game stat.', 'Pick the player who led that team in it. All four were on the roster.', 'Six rounds.'],
   }, (rng, data) => {
     const any = rng.pick(data.seasons);
@@ -131,7 +131,7 @@ export function hoopsGames(L: HoopsLeague) {
 
   const whoseTeam = pickGame({
     slug: `${L.prefix}-whose-team`, name: L.names.team,
-    tagline: `One player, one season. Which franchise was ${L.she} on?`,
+    tagline: `One ${L.league} player, one season. Which ${L.sport === 'cbb' || L.sport === 'wcbb' ? 'program' : 'franchise'} was ${L.she} on?`,
     howTo: ['Each round names a player and a season.', `Pick the team ${L.she} played for that year. Four teams from that season.`, 'Six rounds.'],
   }, (rng, data) => {
     const t = rng.pick(data.seasons.filter((s) => s.value >= L.cuts(data).good));

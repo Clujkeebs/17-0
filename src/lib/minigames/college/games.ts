@@ -26,8 +26,8 @@ const WOMEN = hoopsGames({
   names: { hl: "Higher or Lower: Women's College Hoops", br: "Blind Résumé: Women's College Hoops", led: "Who Led? Women's College Hoops", team: "Whose Team? Women's College Hoops" },
   cuts: cutsFor(),
 });
-export const cbbBuildPlayer = hoopsBuildPlayer({ slug: 'cbb-build-a-player', sport: 'cbb', league: "men's college basketball", name: 'Build a Player: College Hoops', tagline: 'Five programs, five real seasons. Take scoring from one, rebounding from another, and build the best player you can.' });
-export const wcbbBuildPlayer = hoopsBuildPlayer({ slug: 'wcbb-build-a-player', sport: 'wcbb', league: "women's college basketball", name: "Build a Player: Women's College Hoops", tagline: 'Five programs, five real seasons. Take scoring from one, rebounding from another, and build the best player you can.' });
+export const cbbBuildPlayer = hoopsBuildPlayer({ slug: 'cbb-build-a-player', sport: 'cbb', league: "men's college basketball", name: 'Build a Player: College Hoops', tagline: "Five men's college programs, five real seasons. Take scoring from one, rebounding from another, and build the best player you can." });
+export const wcbbBuildPlayer = hoopsBuildPlayer({ slug: 'wcbb-build-a-player', sport: 'wcbb', league: "women's college basketball", name: "Build a Player: Women's College Hoops", tagline: "Five women's college programs, five real seasons. Take scoring from one, rebounding from another, and build the best player you can." });
 export const cbbHigherLower = MEN.higherLower, cbbBlindResume = MEN.blindResume, cbbWhoLed = MEN.whoLed, cbbWhoseTeam = MEN.whoseTeam;
 export const wcbbHigherLower = WOMEN.higherLower, wcbbBlindResume = WOMEN.blindResume, wcbbWhoLed = WOMEN.whoLed, wcbbWhoseTeam = WOMEN.whoseTeam;
 
@@ -126,7 +126,7 @@ export const cfbBlindResume = cfbPick({
 
 export const cfbWhoLed = cfbPick({
   slug: 'cfb-who-led', name: 'Who Led? College Football',
-  tagline: 'One team, one season, one stat. Which teammate led the way?',
+  tagline: 'One college football team, one season, one stat. Which teammate led the way?',
   howTo: ['Each round names a team-season and a stat: rushing, receiving or tackles.', 'Pick the player who led that team in it. All four were among the team\'s leaders.', 'Six rounds.'],
 }, (rng, data) => {
   const any = rng.pick(data.lines.filter((l) => WHO_LED_CATS.includes(l.category) && l.rank === 1));
