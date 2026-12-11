@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 /**
  * The mini site: just a game, nothing around it (no header, banner, FAQ or footer). It installs as its own app
@@ -14,7 +15,7 @@ export default function MiniLayout({ children }: { children: React.ReactNode }) 
       <style>{'.site-footer{display:none}'}</style>
       <main id="main" className="mini">
         {children}
-        <p className="mini-foot"><a href="/">More games on Unbeaten</a></p>
+        <p className="mini-foot"><Link href="/">More games on Unbeaten</Link></p>
       </main>
     </>
   );
