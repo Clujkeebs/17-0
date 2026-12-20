@@ -32,11 +32,16 @@ async function draftAll(page: import('@playwright/test').Page, n: number) {
   }
 }
 
-test('17-0: setup sheet, draft six slots one team at a time, grade, see result', async ({ page }) => {
+test('17-0: start Casual from home as a guest, draft six slots, and see the result', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/games/17-0');
-  await setup(page, { mode: 'Casual', roster: '6', players: 'Current', difficulty: 'Easy' });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Play Casual 17-0', exact: true }).click();
+  await expect(page).toHaveURL(/\/games\/17-0\?mode=casual$/);
+  const sheet = page.getByRole('dialog', { name: 'Game setup' });
+  await expect(sheet.getByRole('radio', { name: /^Casual/ })).toBeChecked();
+  await sheet.getByRole('button', { name: 'Start', exact: true }).click();
+  await expect(sheet).toBeHidden();
   await draftAll(page, 6);
   await page.getByRole('button', { name: 'Simulate the season' }).first().click();
   await page.waitForURL(/\/results\//);
@@ -84,9 +89,12 @@ test('17-0: 53-man roster, teams repeat, five re-rolls, every spot filled', asyn
   await expect(page.locator('.grade-table tbody tr')).toHaveCount(54);
 });
 
-test('17-0 Today requires an account and locks the board to the classic six', async ({ page }) => {
-  await page.goto('/games/17-0?mode=today');
+test('17-0 ranked Today from home requires an account and uses the classic six', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Play ranked Today', exact: true }).click();
+  await expect(page).toHaveURL(/\/games\/17-0\?mode=today$/);
   const sheet = page.getByRole('dialog', { name: 'Game setup' });
+  await expect(sheet.getByRole('radio', { name: /^Today/ })).toBeChecked();
   await sheet.getByRole('button', { name: /More options/ }).click();
   for (const g of ['Roster', 'Players']) for (const r of await sheet.getByRole('group', { name: g }).getByRole('radio').all()) await expect(r).toBeDisabled();
   await expect(sheet.getByRole('radio', { name: /^6/ })).toBeChecked();
