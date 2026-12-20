@@ -9,7 +9,10 @@ import { SPORTS, gamesFor } from '@/lib/game-registry';
 import { SLOT_WEIGHTS } from '@/lib/game/seventeen';
 
 export const revalidate = 60;
-export const metadata: Metadata = { alternates: { canonical: '/' } };
+export const metadata: Metadata = {
+  description: 'Draft six NFL players and coaches from six teams and simulate a 17-game season. Play Casual without an account or take on the ranked daily board.',
+  alternates: { canonical: '/' },
+};
 
 /** One line per sport for the home page's sport row. */
 const SPORT_BLURB: Record<string, string> = {
@@ -40,10 +43,10 @@ export default async function Home() {
           <h1 className="hero-h1">Six picks. <span className="soft">One perfect season.</span></h1>
           <p className="hero-sub">Spin six NFL teams, draft one player from each, and find out if your roster can go seventeen and oh.</p>
           <div className="row">
-            <Link className="btn btn-primary btn-lg" href="/games/17-0?daily=1">Play today&apos;s 17-0 <ArrowIcon size={18} /></Link>
-            <Link className="btn btn-lg" href="/games/build-a-player">Build a Player</Link>
+            <Link className="btn btn-primary btn-lg" href="/games/17-0?mode=casual">Play Casual 17-0 <ArrowIcon size={18} /></Link>
+            <Link className="btn btn-lg" href="/games/17-0?mode=today">Play ranked Today</Link>
           </div>
-          <p className="hero-note">Free. No account needed. About three minutes.</p>
+          <p className="hero-note">Casual is free, with no account. Today is ranked and needs an account.</p>
         </div>
       </section>
 
