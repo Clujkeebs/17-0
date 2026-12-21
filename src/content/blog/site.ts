@@ -5,15 +5,17 @@ import type { BlogPost } from './types';
 export const SITE_POSTS: BlogPost[] = [
   {
     slug: 'today-and-casual-how-ranked-play-works',
-    title: 'Today and Casual: how ranked play, boards and streaks work',
+    title: 'Can you play 17-0 as a guest? Casual vs ranked Today',
     date: '2026-10-27',
+    updated: '2026-12-21',
     category: 'How the site works',
-    excerpt: 'One ranked try a day on a shared board, unlimited Casual games, three leaderboard views, the Undefeated board and the streaks that tie them together.',
+    excerpt: 'Yes. Choose Casual to play 17-0 without an account. You can try as many drafts as you like. Sign in for Today to play the shared ranked board once a day.',
     sections: [
       {
         h2: 'Two ways to play every game',
         paragraphs: [
-          `Every draft game and daily puzzle on the site has two modes. Today is the ranked game: one shared board for everyone, one try a day, an account required. Casual is the practice-free version: a fresh board every time, as many games as you like. We call it Casual, not practice, because the games count for points and for perfect-season totals.`,
+          `[Play Casual 17-0](/games/17-0?mode=casual) to start as a guest. On the homepage, the Play Casual 17-0 button takes you to the same game. Draft a quarterback, running back, wide receiver, tight end, defender and head coach from six teams. Then see how your roster does over 17 games.`,
+          `Each Casual draft gives you a fresh board. It leaves your ranked attempt available. For the daily leaderboard, sign in and choose [ranked Today](/games/17-0?mode=today).`,
           `Today resets at midnight Eastern for everyone, whatever their time zone. The board is generated from the date, so every player who opens a given game on a given day gets the same teams in the same order, and the same results on any re-spins. That is what makes the daily leaderboard a fair comparison: same board, different decisions.`,
         ],
       },
