@@ -14,6 +14,7 @@ export const CORE_POSTS: BlogPost[] = [
         h2: 'The short version',
         paragraphs: [
           '17-0 has one reel. It spins, lands on a single NFL team, and you draft one player or coach from that team into an open slot. Then it spins again. Six spins fill a six-man roster: quarterback, running back, wide receiver, tight end, one defender from any defensive position, and a head coach. When the last slot is filled, the game grades the roster and projects a 17-game record.',
+          '[Try a free casual draft (no account)](/games/17-0?mode=casual).',
           'That is the whole loop. It takes about two minutes. The part that takes longer is the argument afterward about whether you should have taken the edge rusher instead of the tight end.',
         ],
       },
