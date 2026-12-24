@@ -13,6 +13,7 @@ export const STRATEGY_POSTS: BlogPost[] = [
         h2: 'Start with what a slot is worth',
         paragraphs: [
           `Every pick in 17-0 gets a grade from 0 to 99, and the six grades are averaged with fixed weights into team strength. The weights are most of the strategy in one line. Quarterback is 30 percent, wide receiver 22, running back 18, defense 13, head coach 9 and tight end 8. They add to 100, so a grade point at quarterback moves team strength by 0.30 and a grade point at tight end moves it by 0.08.`,
+          '[Try a free casual draft (no account)](/games/17-0?mode=casual).',
           `The useful way to read that is in wins. The season spreads 17 games over a 26-point span of strength, so a point of team strength is worth about 0.65 of a projected win. Here is what a ten-point upgrade at each slot is worth, which is roughly the gap between a good pick and a great one.`,
         ],
         table: {
